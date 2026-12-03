@@ -26,6 +26,7 @@ namespace KonferenciaBerles
         public int FizetendoOsszeg()
         {
             int ossz = 0;
+            int os = 0;
             if (TeremTipus == "KISTEREM")
             {
                 ossz = 12000 * BereltOrak;
@@ -36,16 +37,20 @@ namespace KonferenciaBerles
             }
             if (KaveSzunet == true)
             {
-                ossz += 1800 * ResztevokSzama;
+                os=ossz + (1800 * ResztevokSzama);
             }
             else if(KaveSzunet == false)
             {
-                ossz += 0;
+                os=ossz;
             }
             double lear = 0;
-            if (BereltOrak > 6)
+            if (BereltOrak >= 6)
             {
-                lear = ossz * 0.90;
+                lear = os * 0.90;
+            }
+            else
+            {
+                lear = os;
             }
 
             return (int)lear;
